@@ -1,0 +1,21 @@
+{
+  "name": "tidesplit-monorepo",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "contracts:build": "cargo build --target wasm32-unknown-unknown --release",
+    "contracts:test": "cargo test",
+    "dev": "turbo run dev"
+  },
+  "devDependencies": {
+    "turbo": "^1.10.0",
+    "prettier": "^3.0.0",
+    "eslint": "^8.0.0"
+  }
+}

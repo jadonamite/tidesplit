@@ -1,0 +1,29 @@
+name: TIDESPLIT CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Rust
+        run: rustup update stable && rustup target add wasm32-unknown-unknown
+      - name: Run Contract Tests
+        run: cargo test
+
+  sdk-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - name: Install Deps
+        run: pnpm install
+      - name: Build & Lint
+        run: pnpm build && pnpm lint
